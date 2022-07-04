@@ -257,7 +257,9 @@ Screenshot[7]
 
 
 
-## <a id="qs-add-custome-param-event"></a>Pass the custom params in events
+### <a id="qs-add-custome-param-event"></a>Pass the custom params in events
+
+
 
 ```swift
    func userDetails(){
