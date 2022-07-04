@@ -10,16 +10,16 @@
 
 * [Example](#qs-add-example)
 * [Installation](#qs-installation)
-* [Implement and initialize the SDK](#qs-implement-sdk)
+* [Integrate and Initialize the Trackier SDK](#qs-implement-sdk)
 * [Retrieve your dev key](#qs-retrieve-dev-key)
     * [Initialize the SDK](#qs-initialize-sdk)
     * [Associate User Info during initialization of sdk](#qs-add-user-info)
 * [SDK Signing](#qs-sdk-signing)
 * [Track Events](#qs-trackier-event)
     * [Retrieve Event Id from dashboard](#qs-retrieve-event-id)
-    * [Track Event](#qs-track-simple-event)
-    * [Track with Currency & Revenue Event](#qs-track-currency-event)
-    * [Add custom params with event](#qs-add-custome-param-event)
+    * [Events Tracking](#qs-track-simple-event)
+    * [Revenue Event](#qs-track-currency-event)
+    * [Pass the custom params in events](#qs-add-custome-param-event)
 
 
 ## <a id="qs-add-trackier-sdk"></a>Quick start guide
@@ -38,7 +38,7 @@ trackier-ios-sdk is available through [CocoaPods](https://cocoapods.org/). To in
     pod 'trackier-ios-sdk'
 ```
 
-## <a id="qs-implement-trackier-sdk"></a>Integrate and Initialize the Trackier SDK
+## <a id="qs-implement-sdk"></a>Integrate and Initialize the Trackier SDK
 
 ### <a id="qs-retrieve-dev-key"></a>Retrieve your dev key
 
@@ -118,7 +118,7 @@ Screenshot[3]
 
 <img width="1000" alt="Screenshot 2022-06-10 at 1 23 01 PM" src="https://user-images.githubusercontent.com/16884982/173018185-3356c117-8b9f-46d1-bfd5-c41653f9ac9e.png">
 
-### Example code for calling Built-in events
+#### Example code for calling Built-in events
 
 
 ```swift
@@ -163,37 +163,150 @@ You can integrate inbuilt params with the event. In-built param list are mention
 
 orderId, revenue, currency, param1, param2, param3 ,param4, param5, param6, param7, param8, param9, param10.
 
-Below are the screenshot of following example
+Below are the screenshot of following example:-
 
 Screenshot[4]
 
 <img width="1000" alt="Screenshot 2022-07-04 at 2 30 49 PM" src="https://user-images.githubusercontent.com/16884982/177121084-a9056773-f102-433e-b181-f2c67bcc3473.png">
 
 
-## <a id="qs-track-currency-event"></a>Track with Currency & Revenue Event
+#### **Customs Events** - 
+
+Customs events are created by user as per their required business logic. 
+
+You can create the events in the Trackier dashboard and integrate those events in the app project.
+
+Screenshot[5]
+
+<img width="1000" alt="Screenshot 2022-06-29 at 4 09 37 PM" src="https://user-images.githubusercontent.com/16884982/176417552-a8c80137-aa1d-480a-81a3-ea1e03172868.png">
+
+
+#### Example code for calling Customs Events.
 
 ```swift
-    let event = TrackierEvent(id: TrackierEvent.PURCHASE)
-    DispatchQueue.global().async {
-       sleep(1)
-       TrackierSDK.trackEvent(event: event)
-    }
-```
 
+  /*
+ * Event Tracking
+  <------------->
+ * The below code is the example to pass a event to the Trackier SDK.
+ * This event requires only 1 Parameter which is the Event ID.
+ * Below are the example of customs events function calling for `AppOpen` event name.
+ * The arguments - "sEMWSCTXeu" passed in the Trackier event class is Events id 
+ *
+ */
 
-
-
-
-## <a id="qs-add-custome-param-event"></a>Add custom params with event
-
-```swift
-    event.addEventValue("customeValue1","XXXXX");
-    event.addEventValue("customeValue2","XXXXX");
+  func eventsTracking(){
+    let event = TrackierEvent(id: "sEMWSCTXeu")
+    
+    /*Below are the function for the adding the extra data,
+      You can add the extra data like login details of user or anything you need.
+      We have 10 params to add data, Below 5 are mentioned*/
+    
+    event.param1 = "this is a param1 value"
+    event.param2 = "this is a param2 value"
+    event.param3 = "this is a param3 value"
+    event.param4 = "this is a param4 value"
+    event.param5 = "this is a param5 value"
     DispatchQueue.global().async {
         sleep(1)
         TrackierSDK.trackEvent(event: event)
-    }
+   }
+    
+}
+
 ```
+
+Also check the screenshots of the above code.
+
+Screenshot[6]
+
+<img width="1000" alt="Screenshot 2022-07-04 at 3 29 36 PM" src="https://user-images.githubusercontent.com/16884982/177131719-4b02d09e-efce-49db-9464-f8346aa24408.png">
+
+
+### <a id="qs-track-event-with-currencey"></a>Revenue Event Tracking
+
+Trackier allow user to pass the revenue data which is generated from the app through Revenue events. It is mainly used to keeping record of generating revenue from the app and also you can pass currency as well.
+
+```swift
+    
+  func eventsRevenueTracking(){
+    
+    let event = TrackierEvent(id: TrackierEvent.LOGIN)
+    
+    //Passing the revenue events be like below example
+    event.revenue = 10.0; //Pass your generated revenue here.
+    event.currency = "INR";  //Pass your currency here.
+    event.orderId = "orderID";
+    event.param1 = "param1";
+    event.param2 = "param2";
+    event.setEventValue("ev1", "eventValue1");
+    event.setEventValue("ev2", 1);
+    DispatchQueue.global().async {
+        sleep(1)
+        TrackierSDK.trackEvent(event: event)
+}
+    
+}
+
+```
+Below are the screenshot of the above code 
+
+Screenshot[7]
+
+<img width="1000" alt="Screenshot 2022-07-04 at 4 00 22 PM" src="https://user-images.githubusercontent.com/16884982/177137505-b141a9e3-aabe-4439-aaf7-c9fe596b2610.png">
+
+
+
+## <a id="qs-add-custome-param-event"></a>Pass the custom params in events
+
+```swift
+   func userDetails(){
+    
+    let event = TrackierEvent(id: TrackierEvent.LOGIN)
+    
+    /*Passing the UserId and User EmailId Data */
+    event.setUserId("XXXXXXXX"); //Pass the UserId values here
+    event.setUserEmail("abc@gmail.com"); //Pass the user email id in the argument.
+    
+    /*Passing the custom value in the events */
+    event.addEventValue("customeValue1","XXXXX");
+      event.addEventValue("customeValue2","XXXXX");
+    
+    
+    DispatchQueue.global().async {
+        sleep(1)
+        TrackierSDK.trackEvent(event: event)
+}
+  }
+```
+
+### Passing User Data to SDK
+
+Trackier allows to pass additional data like Userid, Email to SDK so that same can be correlated to the Trackier Data and logs.
+
+Just need to pass the data of User Id, Email Id and other additional data to Trackier sdk function which is mentioned below:-
+
+
+```swift
+
+func userDetails(){
+    
+    let event = TrackierEvent(id: TrackierEvent.LOGIN)
+    
+    /*Passing the UserId and User EmailId Data */
+    event.setUserId("XXXXXXXX"); //Pass the UserId values here
+    event.setUserEmail("abc@gmail.com"); //Pass the user email id in the argument.
+    DispatchQueue.global().async {
+        sleep(1)
+        TrackierSDK.trackEvent(event: event)
+}
+  }
+
+
+```
+
+
+
 
 ## <a id="qs-add-user-info"></a>Associate User Info during initialization of SDK
 
