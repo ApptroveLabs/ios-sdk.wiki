@@ -65,9 +65,9 @@ initialize in all scenarios, including deep linking.
 The steps listed below take place inside the AppDelegate.swift .
 </p>
 
-### Inside the AppDelegate.swift
-### NOTE 
-<p>It is crucial to use the correct dev key when initializing the SDK. Using the wrong dev key or an incorrect dev key impacts all traffic sent from the SDK and causes attribution and reporting issues.</p>
+#### AppDelegate.swift
+
+**Note** - It is crucial to use the correct dev key when initializing the SDK. Using the wrong dev key or an incorrect dev key impacts all traffic sent from the SDK and causes attribution and reporting issues.
 
 ```swift
 
@@ -93,7 +93,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 ```
 
-You can also check below the screenshot of the code:-
+Below are the screenshot of the code:-
 
 Screenshot[2]
 
@@ -101,6 +101,99 @@ Screenshot[2]
 
 
 
+## <a id="qs-track-event"></a>Events Tracking
+
+<a id="qs-retrieve-event-id"></a>Trackier events trackings enable to provides the insights into how to user interacts with your app. 
+Trackier sdk easily get that insights data from the app. Just follow with the simple events integration process
+
+Trackier provides the `Built-in events` and `Customs events` on the Trackier panel.
+
+#### **Built-in Events** - 
+
+Predefined events are the list of constants events which already been created on the dashboard. 
+
+You can use directly to track those events. Just need to implements events in the app projects.
+
+Screenshot[3]
+
+<img width="1000" alt="Screenshot 2022-06-10 at 1 23 01 PM" src="https://user-images.githubusercontent.com/16884982/173018185-3356c117-8b9f-46d1-bfd5-c41653f9ac9e.png">
+
+### Example code for calling Built-in events
+
+
+```swift
+
+/*
+ * Event Tracking
+  <------------->
+ * The below code is the example to pass a event to the Trackier SDK.
+ * This event requires only 1 Parameter which is the Event ID.
+ * Below are the example of built-in events function calling
+ * The arguments - "TrackierEvent.LOGIN" passed in the Trackier event class is Events id
+ *
+ */
+
+
+func eventsTracking(){
+
+    let event = TrackierEvent(id: TrackierEvent.LOGIN)
+
+ 
+    /*Below are the function for the adding the extra data,
+      You can add the extra data like login details of user or anything you need.
+      We have 10 params to add data, Below 5 are mentioned*/
+
+    event.param1 = "this is a param1 value"
+    event.param2 = "this is a param2 value"
+    event.param3 = "this is a param3 value"
+    event.param4 = "this is a param4 value"
+    event.param5 = "this is a param5 value"
+    DispatchQueue.global().async {
+        sleep(1)
+        TrackierSDK.trackEvent(event: event)
+}
+    
+}
+
+```
+
+Note:- Argument in Trackier event class is event Id.
+
+You can integrate inbuilt params with the event. In-built param list are mentioned below:-
+
+orderId, revenue, currency, param1, param2, param3 ,param4, param5, param6, param7, param8, param9, param10.
+
+Below are the screenshot of following example
+
+Screenshot[4]
+
+<img width="1000" alt="Screenshot 2022-07-04 at 2 30 49 PM" src="https://user-images.githubusercontent.com/16884982/177121084-a9056773-f102-433e-b181-f2c67bcc3473.png">
+
+
+## <a id="qs-track-currency-event"></a>Track with Currency & Revenue Event
+
+```swift
+    let event = TrackierEvent(id: TrackierEvent.PURCHASE)
+    DispatchQueue.global().async {
+       sleep(1)
+       TrackierSDK.trackEvent(event: event)
+    }
+```
+
+
+
+
+
+## <a id="qs-add-custome-param-event"></a>Add custom params with event
+
+```swift
+    event.addEventValue("customeValue1","XXXXX");
+    event.addEventValue("customeValue2","XXXXX");
+    DispatchQueue.global().async {
+        sleep(1)
+        TrackierSDK.trackEvent(event: event)
+    }
+```
 
 ## <a id="qs-add-user-info"></a>Associate User Info during initialization of SDK
 
@@ -114,7 +207,7 @@ To assosiate Customer Id , Customer Email and Customer additional params during 
     TrackierSDK.initialize(config: config)
 ```
 
-### Note
+#### Note
 
 <p>For additional user details , make a dictonary and pass it in setUserAdditionalDetails function</p>
 
@@ -131,49 +224,6 @@ config.setAppSecret(secretId: "xxxx", secretKey: "xxx-xx")
 ```
 
 
-## <a id="qs-trackier-event"></a>Track Events
-
-### <a id="qs-retrieve-event-id"></a>Retrieve Event Id from dashboard
-<br></br>
-<img width="1725" alt="Screenshot 2021-08-03 at 3 25 55 PM" src="https://user-images.githubusercontent.com/34488320/127996772-5e760e26-addc-499b-a7c6-de3ef2d0288c.png">
-
-## <a id="qs-track-simple-event"></a>Track Simple Event
-
-```swift
-    let event = TrackierEvent(id: TrackierEvent.PURCHASE)
-    event.addEventValue(prop: "purchaseId", val: "PurchaseId Param")
-    event.addEventValue(prop: "purchasePnr", val: "Purchase Pnr Param")
-    event.param1 = "this is a param1 value"
-    DispatchQueue.global().async {
-     sleep(1)
-     TrackierSDK.trackEvent(event: event)
-    }
-```
-
-## <a id="qs-track-currency-event"></a>Track with Currency & Revenue Event
-
-```swift
-    let event = TrackierEvent(id: TrackierEvent.PURCHASE)
-    event.addEventValue(prop: "purchaseId", val: "PurchaseId Param")
-    event.addEventValue(prop: "purchasePnr", val: "Purchase Pnr Param")
-    event.setRevenue(revenue: 120.5, currency: "INR")
-    event.param1 = "this is a param1 value"
-    DispatchQueue.global().async {
-       sleep(1)
-       TrackierSDK.trackEvent(event: event)
-    }
-```
-
-## <a id="qs-add-custome-param-event"></a>Add custom params with event
-
-```swift
-    event.addEventValue("customeValue1","XXXXX");
-    event.addEventValue("customeValue2","XXXXX");
-    DispatchQueue.global().async {
-        sleep(1)
-        TrackierSDK.trackEvent(event: event)
-    }
-```
 
 
     
