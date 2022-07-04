@@ -270,7 +270,7 @@ Screenshot[7]
     
     /*Passing the custom value in the events */
     event.addEventValue("customeValue1","XXXXX");
-      event.addEventValue("customeValue2","XXXXX");
+    event.addEventValue("customeValue2","XXXXX");
     
     
     DispatchQueue.global().async {
@@ -305,7 +305,11 @@ func userDetails(){
 
 ```
 
+Below are the screenshots of the above example of Passing custom data and User data to sdk.
 
+Screenshot[8]
+
+<img width="1000" alt="Screenshot 2022-07-04 at 5 49 15 PM" src="https://user-images.githubusercontent.com/16884982/177153481-c5708192-8605-4595-a528-5753a91b90f5.png">
 
 
 ## <a id="qs-add-user-info"></a>Associate User Info during initialization of SDK
