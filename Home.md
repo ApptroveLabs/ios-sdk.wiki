@@ -90,7 +90,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }   
 }
 
-
 ```
 
 Below are the screenshot of the code:-
@@ -98,7 +97,6 @@ Below are the screenshot of the code:-
 Screenshot[2]
 
 <img width="1000" alt="Screenshot 2022-07-04 at 12 20 38 AM" src="https://user-images.githubusercontent.com/16884982/177053392-62aae4d6-2e7f-4eaf-a530-29d538a3cefc.png">
-
 
 
 ## <a id="qs-track-event"></a>Events Tracking
@@ -137,7 +135,6 @@ Screenshot[3]
 func eventsTracking(){
 
     let event = TrackierEvent(id: TrackierEvent.LOGIN)
-
  
     /*Below are the function for the adding the extra data,
       You can add the extra data like login details of user or anything you need.
