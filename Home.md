@@ -76,7 +76,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     var window: UIWindow?
 
-
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Override point for customization after application launch.
         
@@ -255,8 +254,6 @@ Screenshot[7]
 
 
 ### <a id="qs-add-custome-param-event"></a>Pass the custom params in events
-
-
 
 ```swift
    func userDetails(){
