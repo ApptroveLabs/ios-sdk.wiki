@@ -341,7 +341,7 @@ config.setAppSecret(secretId: "xxxx", secretKey: "xxx-xx")
     
 There is a Universal Links iOS app opening method which needs to be implemented for deeplink to work. This method directly opens the mobile app at default activity. Universal links take the format of normal web links for example. https://yourbrand.com or https://yourbrand.u9ilnk.me
 
-Follow the steps for Universal Links
+Follow the steps for configuring Universal Links
 
 **a. Getting the app bundle ID and prefix ID**
 1. Log into your Apple Developer Account.
@@ -350,7 +350,23 @@ Follow the steps for Universal Links
 4. Click the relevant app.
 5. Copy the prefix ID and app bundle ID and insert in app settings page in Trackier MMP.
 
+Screenshot[9]
+
 <img width="1000" alt="Screenshot apple" src="https://user-images.githubusercontent.com/16884982/190552695-060b22bc-e269-4a53-b397-09b6162b2faf.png">
+
+**b. Adding the prefix ID and app bundle ID in the Trackier MMP.**
+- Login your Trackier Panel
+- Select your application and click on Action button and login as
+- In the Dashboard, Click on the `UniLink` option on the left side of panel.
+- On the Unilink page, create template by click on Action button which is located on the right side header of the page.
+- After creating template, Edit that template by click on the edit button.
+- On the edit template page, Add the prefix ID and app bundle ID in the **Link Behaviour (When application is installed)**
+
+Please check the screenshot for the reference
+
+Screenshot[10]
+
+<img width="1000" alt="Screenshot dashboard" src="https://user-images.githubusercontent.com/16884982/190556533-c05419b8-ea6c-4850-9ea3-11ce5545b764.png">
 
 **b. Configure mobile apps to register associated domains**
 
