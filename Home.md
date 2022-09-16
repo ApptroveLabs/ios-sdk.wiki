@@ -368,7 +368,7 @@ Screenshot[10]
 
 <img width="1000" alt="Screenshot dashboard" src="https://user-images.githubusercontent.com/16884982/190556533-c05419b8-ea6c-4850-9ea3-11ce5545b764.png">
 
-**b. Configure mobile apps to register associated domains**
+**c. Configure mobile apps to register associated domains**
 
 Configuring mobile apps to register approved domains takes place inside Xcode. It requires the unilink subdomain that you can get from app setting page in Trackier MMP.
 
@@ -379,6 +379,11 @@ Configuring mobile apps to register approved domains takes place inside Xcode. I
 5. Turn on Associated Domain.
 6. Add the unilink subdomain that you got from Trackier MMP.
 7. The format is applinks:subdomain.unilink.me
+
+Screenshot[11]
+
+<img width="1000" alt="Screenshotxcode" src="https://user-images.githubusercontent.com/16884982/190557503-a13cbf23-8485-491b-a9d7-dcd86e44c912.png">
+
 
 To associate a domain with your app, you need to have the associated domain file on your domain and the appropriate entitlement in your app. Once the unilink is created, Trackier hosts the apple-app-site-association file. When a user installs your app, the system attempts to download the associated domain file and verify the domains in your Associated Domains Entitlement.
 
