@@ -11,7 +11,7 @@
 * [Example](#qs-add-example)
 * [Installation](#qs-installation)
 * [Integrate and Initialize the Trackier SDK](#qs-implement-sdk)
-* [Retrieve your dev key](#qs-retrieve-dev-key)
+* [Retrieve your SDK key](#qs-retrieve-dev-key)
     * [Initialize the SDK](#qs-initialize-sdk)
     * [Associate User Info during initialization of sdk](#qs-add-user-info)
 * [SDK Signing](#qs-sdk-signing)
@@ -41,9 +41,9 @@ trackier-ios-sdk is available through [CocoaPods](https://cocoapods.org/). To in
 
 ## <a id="qs-implement-sdk"></a>Integrate and Initialize the Trackier SDK
 
-### <a id="qs-retrieve-dev-key"></a>Retrieve your dev key
+### <a id="qs-retrieve-dev-key"></a>Retrieve your SDK key
 
-For initialising the Trackier SDk. First, We need to generate the Sdk key from the Trackier MMP panel.
+For initialising the Trackier SDk. First, We need to generate the SDK key from the Trackier MMP panel.
 
 Following below are the steps to retrieve the development key:-
 
@@ -80,8 +80,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Override point for customization after application launch.
         
-        /*While Initializing the Sdk, You need to pass the two arguments in the TrackierSDKConfig.
-         * In First argument, you need to pass the Trackier SDK api key
+       /* While Initializing the SDK, You need to pass the two arguments in the TrackierSDKConfig.
+        * In First argument, you need to pass the Trackier SDK api key
         * In second argument, you need to pass the environment which can be either "development", "production" or "testing". */
         
         let config = TrackierSDKConfig(appToken: "xxxx-xx-xxx-xxx", env: TrackierSDKConfig.ENV_DEVELOPMENT) //Pass your Trackier sdk api key
@@ -102,7 +102,7 @@ Screenshot[2]
 ## <a id="qs-track-event"></a>Events Tracking
 
 <a id="qs-retrieve-event-id"></a>Trackier events trackings enable to provides the insights into how to user interacts with your app. 
-Trackier sdk easily get that insights data from the app. Just follow with the simple events integration process
+Trackier SDK easily get that insights data from the app. Just follow with the simple events integration process
 
 Trackier provides the `Built-in events` and `Customs events` on the Trackier panel.
 
@@ -136,9 +136,9 @@ func eventsTracking(){
 
     let event = TrackierEvent(id: TrackierEvent.LOGIN)
  
-    /*Below are the function for the adding the extra data,
+   /* Below are the function for the adding the extra data,
       You can add the extra data like login details of user or anything you need.
-      We have 10 params to add data, Below 5 are mentioned*/
+      We have 10 params to add data, Below 5 are mentioned */
 
     event.param1 = "this is a param1 value"
     event.param2 = "this is a param2 value"
@@ -195,9 +195,9 @@ Screenshot[5]
   func eventsTracking(){
     let event = TrackierEvent(id: "sEMWSCTXeu")
     
-    /*Below are the function for the adding the extra data,
+   /* Below are the function for the adding the extra data,
       You can add the extra data like login details of user or anything you need.
-      We have 10 params to add data, Below 5 are mentioned*/
+      We have 10 params to add data, Below 5 are mentioned */
     
     event.param1 = "this is a param1 value"
     event.param2 = "this is a param2 value"
@@ -281,7 +281,7 @@ Screenshot[7]
 
 Trackier allows to pass additional data like Userid, Email to SDK so that same can be correlated to the Trackier Data and logs.
 
-Just need to pass the data of User Id, Email Id and other additional data to Trackier sdk function which is mentioned below:-
+Just need to pass the data of User Id, Email Id and other additional data to Trackier SDK function which is mentioned below:-
 
 
 ```swift
@@ -290,7 +290,7 @@ func userDetails(){
     
     let event = TrackierEvent(id: TrackierEvent.LOGIN)
     
-    /*Passing the UserId and User EmailId Data */
+    /* Passing the UserId and User EmailId Data */
     event.setUserId("XXXXXXXX"); //Pass the UserId values here
     event.setUserEmail("abc@gmail.com"); //Pass the user email id in the argument.
     DispatchQueue.global().async {
@@ -302,7 +302,7 @@ func userDetails(){
 
 ```
 
-Below are the screenshots of the above example of Passing custom data and User data to sdk.
+Below are the screenshots of the above example of Passing custom data and User data to SDK.
 
 Screenshot[8]
 
