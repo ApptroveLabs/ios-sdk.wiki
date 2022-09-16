@@ -337,13 +337,14 @@ let config = TrackierSDKConfig(appToken: "xx-182a-4584-aca3-xx", env: TrackierSD
 config.setAppSecret(secretId: "xxxx", secretKey: "xxx-xx")
 ```
 
-## <a id="qs-deeplink"></a>Deeplink App Setup
+## <a id="qs-deeplink"></a>Deep link Setup
     
 There is a Universal Links iOS app opening method which needs to be implemented for deeplink to work. This method directly opens the mobile app at default activity. Universal links take the format of normal web links for example. https://yourbrand.com or https://yourbrand.u9ilnk.me
 
 Follow the steps for configuring Universal Links
 
 **a. Getting the app bundle ID and prefix ID**
+
 1. Log into your Apple Developer Account.
 2. On the left-hand menu, select Certificates, IDs & Profiles.
 3. Under Identifiers, select App IDs.
@@ -355,6 +356,7 @@ Screenshot[9]
 <img width="1000" alt="Screenshot apple" src="https://user-images.githubusercontent.com/16884982/190552695-060b22bc-e269-4a53-b397-09b6162b2faf.png">
 
 **b. Adding the prefix ID and app bundle ID in the Trackier MMP.**
+
 - Login your Trackier Panel
 - Select your application and click on Action button and login as
 - In the Dashboard, Click on the `UniLink` option on the left side of panel.
@@ -378,7 +380,7 @@ Configuring mobile apps to register approved domains takes place inside Xcode. I
 4. Switch to Capabilities tab.
 5. Turn on Associated Domain.
 6. Add the unilink subdomain that you got from Trackier MMP.
-7. The format is applinks:subdomain.unilink.me
+7. The format is applinks:subdomain.unilink.me. Add **applinks:** before the domain as like `applinks:subdomain.unilink.me`
 
 Screenshot[11]
 
