@@ -14,12 +14,13 @@
 * [Retrieve your SDK key](#qs-retrieve-dev-key)
     * [Initialize the SDK](#qs-initialize-sdk)
     * [Associate User Info during initialization of sdk](#qs-add-user-info)
-* [SDK Signing](#qs-sdk-signing)
-* [Track Events](#qs-trackier-event)
+* [Events Tracking](#qs-trackier-event)
     * [Retrieve Event Id from dashboard](#qs-retrieve-event-id)
-    * [Events Tracking](#qs-track-simple-event)
-    * [Revenue Event](#qs-track-currency-event)
+    * [Built-in Events](#qs-built-in)
+    * [Customs Events](#qs-customs-events)
+    * [Revenue Event Tracking](#qs-track-event-with-currencey)
     * [Pass the custom params in events](#qs-add-custome-param-event)
+* [SDK Signing](#qs-sdk-signing)
 * [Deep Link Setup](#qs-deeplink)
 
 
@@ -99,14 +100,14 @@ Screenshot[2]
 <img width="1000" alt="Screenshot 2022-07-04 at 12 20 38 AM" src="https://user-images.githubusercontent.com/16884982/177053392-62aae4d6-2e7f-4eaf-a530-29d538a3cefc.png">
 
 
-## <a id="qs-track-event"></a>Events Tracking
+## <a id="qs-trackier-event"></a>Events Tracking 
 
 <a id="qs-retrieve-event-id"></a>Trackier events trackings enable to provides the insights into how to user interacts with your app. 
 Trackier SDK easily get that insights data from the app. Just follow with the simple events integration process
 
 Trackier provides the `Built-in events` and `Customs events` on the Trackier panel.
 
-#### **Built-in Events** - 
+#### <a id="qs-built-in"></a> **Built-in Events** - 
 
 Predefined events are the list of constants events which already been created on the dashboard. 
 
@@ -167,7 +168,7 @@ Screenshot[4]
 <img width="1000" alt="Screenshot 2022-07-04 at 2 30 49 PM" src="https://user-images.githubusercontent.com/16884982/177121084-a9056773-f102-433e-b181-f2c67bcc3473.png">
 
 
-#### **Customs Events** - 
+#### <a id="qs-customs-events"></a> **Customs Events** - 
 
 Customs events are created by user as per their required business logic. 
 
